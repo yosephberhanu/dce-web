@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DCE Admin</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .admin-header {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 0 14px;
+    }
+
+    .admin-title {
+      font-size: 20px;
+      font-weight: 900;
+      margin: 0;
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .admin-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+    }
+
+    .admin-meta {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .admin-table {
+      width: 100%;
+    }
+
+    .admin-table code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.03);
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .admin-pagination {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .admin-pagination .left,
+    .admin-pagination .right {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .admin-pagination input[type="number"] {
+      width: 110px;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    pre {
+      margin: 8px 0 0;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.03);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 12px;
+      overflow: auto;
+      max-height: 320px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <h3>DCE Admin</h3>
+    <div id="navSteps" style="display:none"></div>
+  </header>
+
+  <main class="page">
+    <div class="admin-header">
+      <h1 class="admin-title">Responses</h1>
+      <div class="admin-actions">
+        <a class="pill" href="/api/admin/responses.csv" download>Download CSV</a>
+        <button type="button" id="refreshBtn">Refresh</button>
+      </div>
+    </div>
+
+    <section class="admin-card">
+      <div class="admin-meta">
+        <span class="pill">Total: <span id="totalCount">0</span></span>
+        <span class="pill">Showing: <span id="showingCount">0</span></span>
+        <span class="pill">Offset: <span id="offsetLabel">0</span></span>
+      </div>
+
+      <div class="admin-table">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Received</th>
+              <th>Client</th>
+              <th>Submission</th>
+              <th>Payload</th>
+            </tr>
+          </thead>
+          <tbody id="rowsTbody">
+            <tr><td colspan="5">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="admin-pagination">
+        <div class="left">
+          <button type="button" id="prevPageBtn">Prev</button>
+          <button type="button" id="nextPageBtn">Next</button>
+        </div>
+        <div class="right">
+          <label class="pill">Limit
+            <input id="limitInput" type="number" min="1" max="500" value="50">
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+
+</html>
+
